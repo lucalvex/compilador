@@ -11,11 +11,11 @@ $env:PYTHONUTF8 = 1
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $Raiz = Split-Path $PSScriptRoot -Parent
-$PastaResultados = "$Raiz\test\resultados"
+$PastaResultados = "$Raiz\teste\resultados"
 New-Item -ItemType Directory -Force $PastaResultados | Out-Null
 $Arquivo = "$PastaResultados\$Saida"
 
-Get-ChildItem "$Raiz\test\*.nesti" | ForEach-Object {
+Get-ChildItem "$Raiz\teste\*.nesti" | ForEach-Object {
   "=== $($_.Name)"
   python "$Raiz\Nesti_main.py" $_.FullName @Opcoes 2>&1
   ""
