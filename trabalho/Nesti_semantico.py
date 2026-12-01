@@ -11,7 +11,7 @@ quem o recebe não gera nova mensagem
 '''
 
 from Nesti_visitor import NestiVisitor
-from Nesti_tabela_simbolos import TabelaSimbolos, Simbolo
+from Nesti_tabela_simbolos import t_symbols, Simbolo
 from utils.Nesti_impressao import _cor
 
 # Registro de ativação da MEPA (slides "Código MEPA: sub-rotinas"):
@@ -53,7 +53,7 @@ TIPOS_DE_VALOR = ('int', 'bool')
 class AnalisadorSemantico(NestiVisitor): 
 
   def __init__(self):
-    self.t_symbols = TabelaSimbolos()
+    self.t_symbols = t_symbols()          # tabela de símbolos
     self.erros = []
     self.escopos_fechados = []            # para p modo --tabela
     self.funcao_atual = None              # símbolo da função em análise; None no programa principal

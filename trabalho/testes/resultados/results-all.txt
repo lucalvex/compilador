@@ -14,7 +14,7 @@
 
 === Nesti_teste07_erro_lexico.nesti
 Erro léxico na linha 7: caractere não reconhecido '@'
-Erro sintático na linha 7: token inesperado 2
+Erro léxico na linha 8: caractere não reconhecido '&'
 
 === Nesti_teste08_erro_sintatico.nesti
 Erro sintático na linha 7: token inesperado 'int'
