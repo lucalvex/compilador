@@ -23,14 +23,8 @@ class Escopo:
     self.simbolos = {}                 # nome -> Simbolo
     self.num_variaveis = 0              # quantas variáveis locais já receberam deslocamento
   
-class t_symbols:
-  '''
-  Tabela de símbolos: uma pilha de escopos.
-
-  Coloquei a nomeclatura como "t_symbols" por a especificação
-  do trabalho pede para ser assim
-  '''
-    
+class TabelaSimbolo:
+  
   def __init__(self):
     self.escopos = []                   # pilha: escopos[-1] é o escopo atual
     

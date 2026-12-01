@@ -1,8 +1,8 @@
 import sys
-from Nesti_lexer import lexer, reiniciar_lexer, verificar_lexico
-from Nesti_parser import parser, ErroSintatico
-from Nesti_semantico import AnalisadorSemantico
-from utils.Nesti_impressao import imprimir_tokens, imprimir_ast, imprimir_tabela
+from lexer import lexer, reiniciar_lexer, verificar_lexico
+from parser import parser, ErroSintatico
+from semantico import AnalisadorSemantico
+from utils.impressao import imprimir_tokens, imprimir_ast, imprimir_tabela
 
 OPCOES_VALIDAS = {'--tokens', '--ast', '--tabela'}
 USO = "Uso: python Nesti_main.py <arquivo.nesti> [--tokens] [--ast] [--tabela]"

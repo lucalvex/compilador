@@ -10,8 +10,8 @@ redirecionada para um arquivo, o texto sai sem códigos de cor.
 '''
 import os
 import sys
-from Nesti_lexer import lexer, reserved, reiniciar_lexer
-from Nesti_ast import NestiNode
+from lexer import lexer, reserved, reiniciar_lexer
+from arvore_sintatica_abst import NoBase
 
 
 # ---------- Cores ----------
@@ -63,7 +63,7 @@ def _descricao(no):
   simples = []
   for campo in no.campos:
     valor = getattr(no, campo)
-    if not isinstance(valor, (NestiNode, list)):
+    if not isinstance(valor, (NoBase, list)):
       simples.append(f"{_cor(campo, 'campo')} = {_cor(repr(valor), 'valor')}")
   classe = _cor(type(no).__name__, 'classe')
   linha = _cor(f"[linha {no.lineno}]", 'linha')
@@ -74,7 +74,7 @@ def _descricao(no):
 def _imprimir_filhos(no, prefixo):
   '''Imprime os campos de um nó que são nós ou listas, com as ligações.'''
   filhos = [(campo, getattr(no, campo)) for campo in no.campos
-            if isinstance(getattr(no, campo), (NestiNode, list))]
+            if isinstance(getattr(no, campo), (NoBase, list))]
 
   for i, (campo, valor) in enumerate(filhos):
     ultimo = (i == len(filhos) - 1)
@@ -88,7 +88,7 @@ def _imprimir_filhos(no, prefixo):
         conector_item = '└── ' if item_ultimo else '├── '
         extensao_item = '    ' if item_ultimo else '│   '
         ramo = _cor(prefixo + extensao + conector_item, 'ramo')
-        if isinstance(item, NestiNode):
+        if isinstance(item, NoBase):
           print(f"{ramo}{_descricao(item)}")
           _imprimir_filhos(item, prefixo + extensao + extensao_item)
         else:

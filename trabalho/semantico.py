@@ -1,7 +1,7 @@
 '''
 Análise semâmtica da linguagem Nesti
 
-Percorre a AST com o padrão Visitor, usadno a tabela de símbolos t_symbols
+Percorre a AST com o padrão Visitor, usando a tabela de símbolos (tabela_simbolo)
 para verificar escopos e tipos. Os erros são acumulados em uma lista e a 
 análise continua, para que todos sejam reportados de uma vez
 
@@ -10,9 +10,9 @@ uma função sem retorno, 'void'). O valor None indica um erro já reportado;
 quem o recebe não gera nova mensagem
 '''
 
-from Nesti_visitor import NestiVisitor
-from Nesti_tabela_simbolos import t_symbols, Simbolo
-from utils.Nesti_impressao import _cor
+from visitor import NestiVisitor
+from tabela_simbolos import TabelaSimbolo, Simbolo
+from utils.impressao import _cor
 
 # Registro de ativação da MEPA (slides "Código MEPA: sub-rotinas"):
 #   D[k]+0 ...        variáveis locais
@@ -53,7 +53,7 @@ TIPOS_DE_VALOR = ('int', 'bool')
 class AnalisadorSemantico(NestiVisitor): 
 
   def __init__(self):
-    self.t_symbols = t_symbols()          # tabela de símbolos
+    self.tabela_simbolo = TabelaSimbolo()          # tabela de símbolos
     self.erros = []
     self.escopos_fechados = []            # para p modo --tabela
     self.funcao_atual = None              # símbolo da função em análise; None no programa principal
@@ -68,11 +68,11 @@ class AnalisadorSemantico(NestiVisitor):
     self.erros.append(_cor(f"Erro semântico na linha {lineno}: {mensagem}", 'erro'))
     
   def instalar(self, simbolo): 
-    if not self.t_symbols.instalar(simbolo):
+    if not self.tabela_simbolo.instalar(simbolo):
       self.erro(simbolo.lineno, f"'{simbolo.nome}' já foi declarado neste escopo")
   
   def fechar_escopo(self): 
-    escopo = self.t_symbols.fechar_escopo()
+    escopo = self.tabela_simbolo.fechar_escopo()
     self.escopos_fechados.append(escopo)
     return escopo
   
@@ -83,7 +83,7 @@ class AnalisadorSemantico(NestiVisitor):
   
   def buscar_variavel(self, nome, lineno):
     '''Busca um nome que precisa ser variável ou parâmetro. Devolve o símbolo ou None'''
-    simbolo = self.t_symbols.buscar(nome)
+    simbolo = self.tabela_simbolo.buscar(nome)
     if simbolo is None:
       self.erro(lineno, f"'{nome}' não foi declarado")
       return None
@@ -98,7 +98,7 @@ class AnalisadorSemantico(NestiVisitor):
   
   # -------- Programa e Declarações --------
   def visitar_Programa(self, no): 
-    self.t_symbols.abrir_escopo(f"programa {no.nome}")
+    self.tabela_simbolo.abrir_escopo(f"programa {no.nome}")
     for declaracao in no.variaveis: 
       self.visitar(declaracao)
     for funcao in no.funcoes: 
@@ -116,8 +116,8 @@ class AnalisadorSemantico(NestiVisitor):
                        f"a inicialização de '{no.nome}'")
       
     simbolo = Simbolo(no.nome, 'variavel', no.tipo,
-                      self.t_symbols.nivel_atual,
-                      self.t_symbols.novo_deslocamento(),
+                      self.tabela_simbolo.nivel_atual,
+                      self.tabela_simbolo.novo_deslocamento(),
                       lineno=no.lineno)
     self.instalar(simbolo)
     no.simbolo = simbolo
@@ -128,7 +128,7 @@ class AnalisadorSemantico(NestiVisitor):
     # 1. o nome da função vai para o escopo atual, antes do corpo (permite recursão);
     #    o deslocamento da função é a posição do valor de retorno: -(5 + n)
     funcao = Simbolo(no.nome, 'funcao', no.tipo_retorno,
-                     self.t_symbols.nivel_atual + 1,
+                     self.tabela_simbolo.nivel_atual + 1,
                      deslocamento=-(num_parametro + TAMANHO_CONTROLE + 1),
                      parametros=[parametro.tipo for parametro in no.parametros],
                      lineno=no.lineno)
@@ -142,12 +142,12 @@ class AnalisadorSemantico(NestiVisitor):
     self.tem_retorno_com_valor = False
     
     # 3. o corpo tem o próprio escopo
-    self.t_symbols.abrir_escopo(f"função {no.nome}")
+    self.tabela_simbolo.abrir_escopo(f"função {no.nome}")
     
     # parâmetro i (a partir de 0): -(n + 4) + i, do primeiro em -(4 + n) ao último em -5
     for i, parametro in enumerate(no.parametros):
       simbolo = Simbolo(parametro.nome, 'parametro', parametro.tipo,
-                         self.t_symbols.nivel_atual,
+                         self.tabela_simbolo.nivel_atual,
                          -(num_parametro + TAMANHO_CONTROLE) + i,
                          lineno=parametro.lineno)
       self.instalar(simbolo)
@@ -239,7 +239,7 @@ class AnalisadorSemantico(NestiVisitor):
     # os argumentos são verificados sempre, mesmo que a função não exista
     tipos_argumentos = [self.visitar(argumento) for argumento in no.argumentos]
 
-    simbolo = self.t_symbols.buscar(no.nome)
+    simbolo = self.tabela_simbolo.buscar(no.nome)
     no.simbolo = None
     no.tipo = None
 

@@ -1,6 +1,6 @@
 from ply import yacc
-from Nesti_lexer import tokens, lexer
-from Nesti_ast import *
+from lexer import tokens, lexer
+from arvore_sintatica_abst import *
 
 '''
 Tranformação aplicada seguindo a regra: 

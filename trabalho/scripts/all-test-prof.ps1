@@ -17,7 +17,7 @@ $Arquivo = "$PastaResultados\$Saida"
 
 Get-ChildItem "$Raiz\test\*.nesti" | ForEach-Object {
   "=== $($_.Name)"
-  python "$Raiz\Nesti_main.py" $_.FullName @Opcoes 2>&1
+  python "$Raiz\nesti.py" $_.FullName @Opcoes 2>&1
   ""
 } | Out-File $Arquivo -Encoding utf8
 

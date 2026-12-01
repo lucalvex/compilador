@@ -7,7 +7,7 @@
 
 '''
 
-class NestiNode:
+class NoBase:
   '''Classe base de todos os nós da AST'''
   campos = ()
   
@@ -15,7 +15,7 @@ class NestiNode:
     self.lineno = lineno
     
 # ------- Programa e Declarações -----------
-class Programa(NestiNode):
+class Programa(NoBase):
   campos = ('nome', 'variaveis', 'funcoes', 'comandos')
   
   def __init__(self, nome, variaveis, funcoes, comandos, lineno):
@@ -25,7 +25,7 @@ class Programa(NestiNode):
     self.funcoes = funcoes        # list[DeclFuncao]
     self.comandos = comandos      # list[comando]
     
-class DeclVariavel(NestiNode):
+class DeclVariavel(NoBase):
   campos = ('tipo', 'nome', 'inicializacao')
   
   def __init__(self, tipo, nome, inicializacao, lineno):
@@ -34,7 +34,7 @@ class DeclVariavel(NestiNode):
     self.nome = nome                      # str
     self.inicializacao = inicializacao    # expressão ou None
     
-class DeclFuncao(NestiNode):
+class DeclFuncao(NoBase):
   campos = ('nome', 'parametros', 'tipo_retorno', 'variaveis', 'funcoes', 'comandos')
   
   def __init__(self, nome, parametros, tipo_retorno, variaveis, funcoes, comandos, lineno):
@@ -46,7 +46,7 @@ class DeclFuncao(NestiNode):
     self.funcoes = funcoes              # list[DeclFuncao]
     self.comandos = comandos            # list[comando]
     
-class Parametro(NestiNode):
+class Parametro(NoBase):
   campos = ('tipo', 'nome')
   
   def __init__(self, tipo, nome, lineno):
@@ -55,7 +55,7 @@ class Parametro(NestiNode):
     self.nome = nome    # str
     
 # -------- Comandos --------------
-class Atribuicao(NestiNode):
+class Atribuicao(NoBase):
   campos = ('nome', 'expressao')
   
   def __init__(self, nome, expressao, lineno):
@@ -63,7 +63,7 @@ class Atribuicao(NestiNode):
     self.nome = nome              # str: variável que recebe o valor
     self.expressao = expressao    # expressao
     
-class Condicional(NestiNode): 
+class Condicional(NoBase): 
   campos = ('condicao', 'entao', 'senao')
   
   def __init__(self, condicao, entao, senao, lineno):
@@ -72,7 +72,7 @@ class Condicional(NestiNode):
     self.entao = entao          # list[comando]
     self.senao = senao          # list[comando] ou None
 
-class Repeticao(NestiNode):
+class Repeticao(NoBase):
   campos = ('condicao', 'corpo')
   
   def __init__(self, condicao, corpo, lineno):
@@ -80,28 +80,28 @@ class Repeticao(NestiNode):
     self.condicao = condicao    # expressão
     self.corpo = corpo          # list[comando]
     
-class Retorno(NestiNode):
+class Retorno(NoBase):
   campos = ('expressao',)
   
   def __init__(self, expressao, lineno):
     super().__init__(lineno)
     self.expressao = expressao   # expressão ou None
     
-class Leitura(NestiNode):
+class Leitura(NoBase):
   campos = ('nomes',)
   
   def __init__(self, nomes, lineno):
     super().__init__(lineno)
     self.nomes = nomes           # list[str]: variáveis que recebem os valoes 
     
-class Escrita(NestiNode):
+class Escrita(NoBase):
   campos = ('expressoes',)
   
   def __init__(self, expressoes, lineno):
     super().__init__(lineno)
     self.expressoes = expressoes  # list[expressão]
     
-class ComandoChamada(NestiNode): 
+class ComandoChamada(NoBase): 
   campos = ('chamada',)           # É uma tupla com um elemento: a string 'chamada'
   
   def __init__(self, chamada, lineno):
@@ -109,7 +109,7 @@ class ComandoChamada(NestiNode):
     self.chamada = chamada        # Chamada (valor de retorno, se houver, é descartado)
     
 # ------ Expressões -------------
-class OpBinaria(NestiNode):
+class OpBinaria(NoBase):
   '''
   OpBinaria representa todos operadores que atua sobre dois valor
   '''
@@ -121,7 +121,7 @@ class OpBinaria(NestiNode):
     self.esquerda = esquerda       # expressão
     self.direita = direita         # expressão
 
-class OpUnaria(NestiNode):
+class OpUnaria(NoBase):
   '''
   OpUnaria representa um operador que atua sobre um só valor
   '''
@@ -132,7 +132,7 @@ class OpUnaria(NestiNode):
     self.op = op                    # '-' ou '!'
     self.operando = operando        # expressão
     
-class Literal(NestiNode):
+class Literal(NoBase):
   campos = ('valor', 'tipo')
   
   def __init__(self, valor, tipo, lineno):
@@ -140,14 +140,14 @@ class Literal(NestiNode):
     self.valor = valor              # int (números) ou bool (true/false)
     self.tipo = tipo                # 'int' ou 'bool'
     
-class Variavel(NestiNode):
+class Variavel(NoBase):
   campos = ('nome',)
   
   def __init__(self, nome, lineno):
     super().__init__(lineno)
     self.nome = nome                # str
     
-class Chamada(NestiNode):
+class Chamada(NoBase):
   campos = ('nome', 'argumentos')
   
   def __init__(self, nome, argumentos, lineno):
