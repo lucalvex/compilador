@@ -1,0 +1,48 @@
+=== erro_lexico_01_caractere_arroba.nesti
+Erro léxico na linha 3: caractere não reconhecido '@'
+
+=== erro_lexico_03_numero_decimal.nesti
+Erro léxico na linha 2: caractere não reconhecido '.'
+
+=== erro_semantico_01_variavel_nao_declarada.nesti
+Erro semântico na linha 2: 'x' não foi declarado
+
+=== erro_semantico_03_inicializacao_tipo.nesti
+Erro semântico na linha 2: a inicialização de 'x' deve ser int, mas é bool
+
+=== erro_semantico_09_aridade_chamada.nesti
+Erro semântico na linha 6: 'dobro' espera 1 argumento(s), mas recebeu 0
+
+=== erro_semantico_12_retorno_incompativel.nesti
+Erro semântico na linha 3: o valor retornado por 'verifica' deve ser bool, mas é int
+
+=== erro_sintatico_01_ponto_virgula.nesti
+Erro sintático na linha 2: token inesperado 'x'
+
+=== erro_sintatico_05_operando_ausente.nesti
+Erro sintático na linha 2: token inesperado ';'
+
+=== ok_01_basico.nesti
+
+=== ok_02_operadores_precedencia.nesti
+
+=== ok_03_condicional.nesti
+
+=== ok_04_while.nesti
+
+=== ok_05_entrada_saida.nesti
+
+=== ok_06_funcoes_parametros.nesti
+
+=== ok_07_funcao_void.nesti
+
+=== ok_08_recursao_fatorial.nesti
+
+=== ok_09_aninhamento_escopo.nesti
+
+=== ok_14_declaracoes_inicializacao.nesti
+
+=== ok_17_expressoes_logicas.nesti
+
+=== ok_36_unarios_encadeados.nesti
+

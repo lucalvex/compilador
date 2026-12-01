@@ -5,3 +5,4 @@ __pycache__/
 
 # Resultados de testes
 testes/resultados/
+test/resultados/
