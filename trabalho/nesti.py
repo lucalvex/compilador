@@ -1,23 +1,22 @@
 import sys
+from gerador import GeradorMEPA
 from lexer import lexer, reiniciar_lexer, verificar_lexico
 from parser import parser, ErroSintatico
 from semantico import AnalisadorSemantico
 from utils.impressao import imprimir_tokens, imprimir_ast, imprimir_tabela
 
 OPCOES_VALIDAS = {'--tokens', '--ast', '--tabela'}
-USO = "Uso: python Nesti_main.py <arquivo.nesti> [--tokens] [--ast] [--tabela]"
+USO = "Uso: python nesti.py <arquivo.nesti> [--tokens] [--ast] [--tabela]"
 
 def falhar(erros):
   '''Imprime os erros e encerra o compilador indicando falha.'''
   for erro in erros:
-    print(erro)
+    print(erro, file=sys.stderr)
   sys.exit(1)  # Essa o programa imediatamente e informa que terminou com erro 
   
-# TODO:TROCAR O ARGV - temos que usar o modo de redirecionamento 
 def main(): 
   argumentos = sys.argv[1:] # pega todos os argumentos, menos o nome do script
   opcoes = [a for a in argumentos if a.startswith('--')]
-  arquivos = [a for a in argumentos if not a.startswith('--')]
   arquivos = [a for a in argumentos if not a.startswith('--')] # cria uma lista só com os argumentos que não começam com --
   
   desconhecidas = [o for o in opcoes if o not in OPCOES_VALIDAS]
@@ -63,6 +62,9 @@ def main():
 
   if erros:
     falhar(erros)
+
+  if not (modo_ast or modo_tabela):
+    print(GeradorMEPA().gerar(ast))
   
 if __name__ == '__main__': 
   main()

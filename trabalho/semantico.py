@@ -278,7 +278,9 @@ class AnalisadorSemantico(NestiVisitor):
     
     if exigido is None:
       # igualdade e diferença: operandos no mesmo tipo
-      if tipo_esq is not None and tipo_dir is not None and tipo_esq != tipo_dir:
+      if 'void' in (tipo_esq, tipo_dir):
+        self.erro(no.lineno, f"os operandos de '{no.op}' devem produzir valores int ou bool")
+      elif tipo_esq is not None and tipo_dir is not None and tipo_esq != tipo_dir:
         self.erro(no.lineno,
                   f"os operandos de '{no.op}' devem ter o mesmo tipo, mas são {tipo_esq} e {tipo_dir}")
     else: 
