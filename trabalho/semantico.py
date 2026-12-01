@@ -1,5 +1,5 @@
 '''
-Análise semâmtica da linguagem Nesti
+Análise semântica da linguagem Nesti
 
 Percorre a AST com o padrão Visitor, usando a tabela de símbolos (tabela_simbolo)
 para verificar escopos e tipos. Os erros são acumulados em uma lista e a 
