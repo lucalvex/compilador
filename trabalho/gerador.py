@@ -50,7 +50,7 @@ class GeradorMEPA(NestiVisitor):
 
     self.visitar_lista(no.comandos)
 
-  def visitar_Programa(self, no):
+  def visitar_programa(self, no):
     self.emitir('INPP')
     self.visitar_corpo(no)
     if no.num_variaveis:
@@ -58,12 +58,12 @@ class GeradorMEPA(NestiVisitor):
     self.emitir('PARA')
     self.emitir('FIM')
 
-  def visitar_DeclVariavel(self, no):
+  def visitar_declVariavel(self, no):
     if no.inicializacao is not None:
       self.visitar(no.inicializacao)
       self.armazenar(no.simbolo)
 
-  def visitar_DeclFuncao(self, no):
+  def visitar_declFuncao(self, no):
     funcao = no.simbolo
     nivel_anterior = self.nivel
     self.nivel = funcao.nivel
@@ -84,29 +84,29 @@ class GeradorMEPA(NestiVisitor):
 
     self.nivel = nivel_anterior
 
-  def visitar_Chamada(self, no):
+  def visitar_chamada(self, no):
     if no.tipo != 'void':
       self.emitir('AMEM 1')
 
     self.visitar_lista(no.argumentos)
     self.emitir(f'CHPR {no.simbolo.rotulo},{no.simbolo.nivel - 1}')
 
-  def visitar_ComandoChamada(self, no):
+  def visitar_comandoChamada(self, no):
     self.visitar(no.chamada)
     if no.chamada.tipo != 'void':
       self.emitir('DMEM 1')
 
-  def visitar_Retorno(self, no):
+  def visitar_retorno(self, no):
     if no.expressao is not None:
       self.visitar(no.expressao)
       self.armazenar(no.funcao)
     self.emitir(f'DSVS {no.funcao.rotulo_saida}')
 
-  def visitar_Atribuicao(self, no):
+  def visitar_atribuicao(self, no):
     self.visitar(no.expressao)
     self.armazenar(no.simbolo)
 
-  def visitar_Condicional(self, no):
+  def visitar_condicional(self, no):
     falso = self.novo_rotulo()
     self.visitar(no.condicao)
     self.emitir(f'DSVF {falso}')
@@ -121,7 +121,7 @@ class GeradorMEPA(NestiVisitor):
       self.visitar_lista(no.senao)
       self.marcar(fim)
 
-  def visitar_Repeticao(self, no):
+  def visitar_repeticao(self, no):
     inicio = self.novo_rotulo()
     fim = self.novo_rotulo()
 
@@ -132,29 +132,29 @@ class GeradorMEPA(NestiVisitor):
     self.emitir(f'DSVS {inicio}')
     self.marcar(fim)
 
-  def visitar_Leitura(self, no):
+  def visitar_leitura(self, no):
     for simbolo in no.simbolos:
       self.emitir('LEIT')
       self.armazenar(simbolo)
 
-  def visitar_Escrita(self, no):
+  def visitar_escrita(self, no):
     for expressao in no.expressoes:
       self.visitar(expressao)
       self.emitir('IMPR')
 
-  def visitar_Literal(self, no):
+  def visitar_literal(self, no):
     self.emitir(f'CRCT {int(no.valor)}')
 
-  def visitar_Variavel(self, no):
+  def visitar_variavel(self, no):
     simbolo = no.simbolo
     nivel = self.nivel if simbolo.categoria == 'parametro' else simbolo.nivel
     self.emitir(f'CRVL {nivel},{simbolo.deslocamento}')
 
-  def visitar_OpUnaria(self, no):
+  def visitar_opUnaria(self, no):
     self.visitar(no.operando)
     self.emitir('INVR' if no.op == '-' else 'NEGA')
 
-  def visitar_OpBinaria(self, no):
+  def visitar_opBinaria(self, no):
     self.visitar(no.esquerda)
     self.visitar(no.direita)
     self.emitir(OPERADORES_BINARIOS[no.op])
